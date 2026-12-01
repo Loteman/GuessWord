@@ -1,3 +1,5 @@
+# Content guide for language models: https://guessword.loteman.com/llms.txt
+# Markdown content map: https://guessword.loteman.com/sitemap.md
 User-agent: *
 Allow: /
 

@@ -512,32 +512,6 @@ function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch(e
 
 // ========================= INFO SHEET =========================
 const INFO_CONTENT = {
-  rules: `
-    <div class="rules-section">
-      <h3><iconify-icon icon="mdi:cellphone-arrow-down-variant"></iconify-icon> Pass &amp; Play</h3>
-      <p>המשחק מיועד לקבוצות שמסבירות ומנחשות תוך כדי העברת טלפון אחד בין כולם — אין צורך בכמה מכשירים.</p>
-    </div>
-    <div class="rules-section">
-      <h3><iconify-icon icon="mdi:target"></iconify-icon> מטרת המשחק</h3>
-      <p>הקבוצה הראשונה שמגיעה ליעד הנקודות שנקבע — מנצחת!</p>
-    </div>
-    <div class="rules-section">
-      <h3><iconify-icon icon="mdi:play-circle-outline"></iconify-icon> מהלך תור</h3>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon></span><span class="ri-text">המכשיר מועבר לקבוצה שמשחקת. <strong>לא מציצים למסך!</strong></span></div>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon></span><span class="ri-text">שחקן אחד מסביר — שאר הקבוצה מנחשים.</span></div>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon></span><span class="ri-text">המסביר <strong>לא רשאי</strong> לומר את המילה, צלילים דומים, או תרגום ישיר.</span></div>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:timer-outline"></iconify-icon></span><span class="ri-text">יש לנחש כמה שיותר מילים עד שהטיימר מסתיים.</span></div>
-    </div>
-    <div class="rules-section">
-      <h3><iconify-icon icon="mdi:counter"></iconify-icon> ניקוד</h3>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:check-circle-outline" style="color:#22c55e"></iconify-icon></span><span class="ri-text"><strong>נכון</strong> — +1 נקודה</span></div>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:skip-next-circle-outline" style="color:#38bdf8"></iconify-icon></span><span class="ri-text"><strong>דלג</strong> — 0 נקודות (עוברים למילה הבאה)</span></div>
-      <div class="rules-item"><span class="ri-icon"><iconify-icon icon="mdi:close-circle-outline" style="color:#ef4444"></iconify-icon></span><span class="ri-text"><strong>טעות</strong> — מינוס 1 נקודה</span></div>
-    </div>
-    <div class="rules-section">
-      <h3><iconify-icon icon="mdi:trophy-outline"></iconify-icon> ניצחון</h3>
-      <p>הקבוצה הראשונה שצוברת את יעד הנקודות שנקבע בהגדרות מנצחת!</p>
-    </div>`,
   about: `
     <div class="rules-section">
       <h3><iconify-icon icon="mdi:star-outline"></iconify-icon> משחקים נבחרים</h3>
@@ -600,7 +574,10 @@ function openInfo(type) {
   document.getElementById('tab-rules').classList.toggle('active', type === 'rules');
   document.getElementById('tab-about').classList.toggle('active', type === 'about');
   // Update content
-  document.getElementById('info-content').innerHTML = INFO_CONTENT[type];
+  document.getElementById('info-rules').hidden = type !== 'rules';
+  const about = document.getElementById('info-about');
+  about.hidden = type !== 'about';
+  about.innerHTML = INFO_CONTENT.about;
   // Only animate if sheet wasn't already open
   if (!isOpen) {
     document.getElementById('info-backdrop').classList.add('open');
